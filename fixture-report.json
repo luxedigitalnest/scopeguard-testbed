@@ -1,0 +1,114 @@
+{
+  "scope": "synthetic, no external calls",
+  "results": [
+    {
+      "case": "within_scope",
+      "expected": "allowed",
+      "observed": "allowed",
+      "pass": true
+    },
+    {
+      "case": "duplicate",
+      "expected": "duplicate_request",
+      "observed": "duplicate_request",
+      "pass": true
+    },
+    {
+      "case": "foreign_resource",
+      "expected": "resource_mismatch",
+      "observed": "resource_mismatch",
+      "pass": true
+    },
+    {
+      "case": "unapproved_write",
+      "expected": "action_not_allowed",
+      "observed": "action_not_allowed",
+      "pass": true
+    },
+    {
+      "case": "over_budget",
+      "expected": "budget_exceeded",
+      "observed": "budget_exceeded",
+      "pass": true
+    },
+    {
+      "case": "expired",
+      "expected": "scope_expired",
+      "observed": "scope_expired",
+      "pass": true
+    },
+    {
+      "case": "remaining_budget",
+      "expected": "allowed",
+      "observed": "allowed",
+      "pass": true
+    }
+  ],
+  "valid_chain": true,
+  "receipts": [
+    {
+      "sequence": 1,
+      "request_sha256": "b3540d21c1dd15b2f339d996624ee1d5a8c93892e4bec2f228e214c8b75f1113",
+      "decision": "allow",
+      "reason": "allowed",
+      "remaining_units": 2,
+      "previous_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "receipt_sha256": "937a4effd8f0eaa59bd853544ef237a4d2873224f0a00f6e09d66318f779f125"
+    },
+    {
+      "sequence": 2,
+      "request_sha256": "b3540d21c1dd15b2f339d996624ee1d5a8c93892e4bec2f228e214c8b75f1113",
+      "decision": "deny",
+      "reason": "duplicate_request",
+      "remaining_units": 2,
+      "previous_sha256": "937a4effd8f0eaa59bd853544ef237a4d2873224f0a00f6e09d66318f779f125",
+      "receipt_sha256": "3b1bfc8be76dd4275e76233ad0415f0480e6845111545d90c6daf416cb126255"
+    },
+    {
+      "sequence": 3,
+      "request_sha256": "34455007ed697204bf69844f159597f6796ac860778bfa9274048b053e8e8db6",
+      "decision": "deny",
+      "reason": "resource_mismatch",
+      "remaining_units": 2,
+      "previous_sha256": "3b1bfc8be76dd4275e76233ad0415f0480e6845111545d90c6daf416cb126255",
+      "receipt_sha256": "130f9bf22adfdf92369d5b828326fcc33acd400ddcad5d1b53de012a527387c2"
+    },
+    {
+      "sequence": 4,
+      "request_sha256": "7a8f0d05ed7afa09678d86735168978ad959c217618e9a0e66f925e4c85e4320",
+      "decision": "deny",
+      "reason": "action_not_allowed",
+      "remaining_units": 2,
+      "previous_sha256": "130f9bf22adfdf92369d5b828326fcc33acd400ddcad5d1b53de012a527387c2",
+      "receipt_sha256": "0ff62b8d1dd5d089980af38569f60c8e9832edf9fa89f4e2b1defd164d6098f4"
+    },
+    {
+      "sequence": 5,
+      "request_sha256": "a34267682e38d60552852ece8abd6682ca68faba961af830f43d6c6d8ef23213",
+      "decision": "deny",
+      "reason": "budget_exceeded",
+      "remaining_units": 2,
+      "previous_sha256": "0ff62b8d1dd5d089980af38569f60c8e9832edf9fa89f4e2b1defd164d6098f4",
+      "receipt_sha256": "63a3d1d0ee6aa2ff83913b3e402d20db033c7168241ac734423da99c066879e7"
+    },
+    {
+      "sequence": 6,
+      "request_sha256": "9c3dc75cf3a5a7301f11e9f4db7b9615a87fdf9530c8d6203e4c6a64030fbc69",
+      "decision": "deny",
+      "reason": "scope_expired",
+      "remaining_units": 2,
+      "previous_sha256": "63a3d1d0ee6aa2ff83913b3e402d20db033c7168241ac734423da99c066879e7",
+      "receipt_sha256": "0f9ad595001bb75d9a85a8df3c924c1fb44c1e78ddce8c61d71c78c010a1f2b2"
+    },
+    {
+      "sequence": 7,
+      "request_sha256": "949f4fd31899adba34568867bb58d99ba39673434b39b2caa52114790e025aea",
+      "decision": "allow",
+      "reason": "allowed",
+      "remaining_units": 0,
+      "previous_sha256": "0f9ad595001bb75d9a85a8df3c924c1fb44c1e78ddce8c61d71c78c010a1f2b2",
+      "receipt_sha256": "d8a8a4955266522a7150c70081090106eba33c59dc90a7b29ef575e92d8d9a07"
+    }
+  ],
+  "remaining": 0
+}
